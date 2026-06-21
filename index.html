@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Search Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🔍 Interactive Binary Search Analyzer</h1>
+        <p>Using Decrease and Conquer Technique</p>
+    </header>
+
+    <!-- Control Panel -->
+
+    <section class="card">
+
+        <h2>Search Configuration</h2>
+
+        <label>Array Size</label>
+
+        <input
+        type="number"
+        id="arraySize"
+        value="12"
+        min="5"
+        max="50">
+
+        <label>Sorted Array</label>
+
+        <input
+        type="text"
+        id="arrayInput"
+        placeholder="Example: 10,20,30,40,50">
+
+        <label>Target Value</label>
+
+        <input
+        type="number"
+        id="targetInput"
+        placeholder="Enter target value">
+
+        <label>Search Method</label>
+
+        <select id="searchMode">
+
+            <option value="iterative">
+                Iterative Binary Search
+            </option>
+
+            <option value="recursive">
+                Recursive Binary Search
+            </option>
+
+        </select>
+
+        <div class="btn-group">
+
+            <button
+            class="btn random"
+            onclick="generateArray()">
+            Generate Array
+            </button>
+
+            <button
+            class="btn start"
+            onclick="startSearch()">
+            Start Search
+            </button>
+
+            <button
+            class="btn reset"
+            onclick="resetApp()">
+            Reset
+            </button>
+
+            <button
+            class="btn dark"
+            onclick="toggleDarkMode()">
+            Dark Mode
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Visualization -->
+
+    <section class="card">
+
+        <h2>Visualization</h2>
+
+        <div id="pointerContainer"></div>
+
+        <div id="arrayContainer"></div>
+
+        <div id="stepInfo"></div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="card">
+
+        <h2>Statistics Dashboard</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>Comparisons</h3>
+                <span id="comparisons">0</span>
+            </div>
+
+            <div class="stat">
+                <h3>Steps</h3>
+                <span id="steps">0</span>
+            </div>
+
+            <div class="stat">
+                <h3>Execution Time</h3>
+                <span id="executionTime">0 ms</span>
+            </div>
+
+            <div class="stat">
+                <h3>Result</h3>
+                <span id="result">-</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Search Comparison -->
+
+    <section class="card">
+
+        <h2>Linear Search vs Binary Search</h2>
+
+        <p>
+            Linear Search Comparisons :
+            <span id="linearComp">0</span>
+        </p>
+
+        <p>
+            Binary Search Comparisons :
+            <span id="binaryComp">0</span>
+        </p>
+
+        <h3 id="winner">
+            Winner : -
+        </h3>
+
+    </section>
+
+    <!-- Step Log -->
+
+    <section class="card">
+
+        <h2>Step Log</h2>
+
+        <div id="logContainer">
+
+        </div>
+
+    </section>
+
+    <!-- Search History -->
+
+    <section class="card">
+
+        <h2>Search History</h2>
+
+        <ul id="historyList">
+
+        </ul>
+
+    </section>
+
+    <!-- Complexity -->
+
+    <section class="card">
+
+        <h2>Complexity Analysis</h2>
+
+        <table>
+
+            <tr>
+                <th>Case</th>
+                <th>Complexity</th>
+            </tr>
+
+            <tr>
+                <td>Best Case</td>
+                <td>O(1)</td>
+            </tr>
+
+            <tr>
+                <td>Average Case</td>
+                <td>O(log n)</td>
+            </tr>
+
+            <tr>
+                <td>Worst Case</td>
+                <td>O(log n)</td>
+            </tr>
+
+            <tr>
+                <td>Space Complexity</td>
+                <td>O(1)</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+    <!-- Algorithm -->
+
+    <section class="card">
+
+        <h2>Binary Search Algorithm</h2>
+
+<pre>
+low = 0
+high = n - 1
+
+while(low <= high){
+
+   mid = (low + high)/2
+
+   if(arr[mid] == target)
+       return found
+
+   else if(target < arr[mid])
+       high = mid - 1
+
+   else
+       low = mid + 1
+}
+</pre>
+
+    </section>
+
+    <!-- Applications -->
+
+    <section class="card">
+
+        <h2>Real World Applications</h2>
+
+        <ul>
+
+            <li>Dictionary Search</li>
+
+            <li>Searching Contacts</li>
+
+            <li>Database Indexing</li>
+
+            <li>Library Systems</li>
+
+            <li>E-Commerce Product Search</li>
+
+            <li>File Management Systems</li>
+
+        </ul>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
